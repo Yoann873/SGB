@@ -58,7 +58,18 @@ function createSuperAdmin($conn, $data, &$errors) {
         }
     }
 
-    if (empty($errors)) {
+ if (empty($errors)) {
+
+    // Vérifier username
+    $check = $conn->prepare("SELECT id FROM users WHERE username = ? OR email = ?");
+    $check->execute([$username, $email]);
+
+    if ($check->rowCount() > 0) {
+
+        $errors[] = "Nom d'utilisateur ou email déjà utilisé";
+
+    } else {
+
         $hash = password_hash($password, PASSWORD_BCRYPT);
 
         $stmt = $conn->prepare("
@@ -67,15 +78,19 @@ function createSuperAdmin($conn, $data, &$errors) {
         ");
 
         if ($stmt->execute([$username, $email, $hash])) {
-            return "Super Admin créé avec succès ";
+
+            return "Super Admin créé avec succès";
+
         } else {
+
             $errors[] = "Erreur insertion";
         }
     }
-
-    return null;
 }
 
+
+return null;
+}
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {

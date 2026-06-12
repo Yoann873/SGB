@@ -55,7 +55,7 @@
                     <button type="submit" class="btn btn-warning btn-lg">
                         <i class="fas fa-save me-2"></i>Enregistrer les modifications
                     </button>
-                    <a href="planifications.php" class="btn btn-secondary btn-lg">
+                    <a href="planification.php" class="btn btn-secondary btn-lg">
                         <i class="fas fa-arrow-left me-2"></i>Annuler
                     </a>
                 </div>

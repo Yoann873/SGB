@@ -131,12 +131,12 @@ function sendOTP($email, $user_id) {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'romeomahefaromeo@gmail.com';
-        $mail->Password   = 'xpzcswqnhjhaacnm';
+        $mail->Username   = 'raholiarijaonayoann@gmail.com';
+        $mail->Password   = 'nhuvjoowbvfzvrqn';
         $mail->SMTPSecure = 'tls';
         $mail->Port       = 587;
 
-        $mail->setFrom('romeomahefaromeo@gmail.com', 'IGOR PRO');
+        $mail->setFrom('raholiarijaonayoann@gmail.com', 'IGOR PRO');
         $mail->addAddress($email);
         $mail->isHTML(true);
         $mail->Subject = "Code de vérification IGOR";
